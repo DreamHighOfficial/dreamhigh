@@ -57,7 +57,7 @@ td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 <main><div id="form"></div><div id="body"><div class="empty">Loading…</div></div></main>
 <script>
 /* ===== PASTE YOUR FIREBASE SETTINGS HERE (see SETUP.md) ===== */
-const FIREBASE_CONFIG={apiKey:"PASTE_API_KEY",authDomain:"PASTE_PROJECT_ID.firebaseapp.com",projectId:"PASTE_PROJECT_ID",appId:"PASTE_APP_ID"};
+const FIREBASE_CONFIG={apiKey:"AIzaSyAt_20z-PgiPeFNt911hHopcncPvijWc70",authDomain:"dream-high-class-manager.firebaseapp.com",projectId:"dream-high-class-manager",appId:"1:49325147311:web:da9159d2e4125a0bcc005a"};
 const EMAIL_DOMAIN="@dreamhigh.app";
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -104,7 +104,7 @@ const watch=(p,fn)=>db.collection(p).onSnapshot(s=>{fn(s.docs.map(d=>({id:d.id,.
 async function put(p,id,o){if(demo)return msg("Demo only – nothing saved");try{const c=db.collection(p);await(id?c.doc(id):c.doc()).set(o)}catch(e){msg("Couldn't save – try again")}}
 async function rm(p,id){if(demo)return msg("Demo only – nothing saved");try{await db.collection(p).doc(id).delete()}catch(e){msg("Couldn't delete")}}
 function showLogin(err){$("#sv").textContent="";$("#nav").innerHTML="";$("#form").innerHTML="";$("#body").innerHTML=`<div class="card" style="max-width:380px;margin:30px auto"><h3>🎓 Log in</h3><form id="lf"><label class="w">Username<input name="u" autocomplete="username" autocapitalize="none" required></label><label class="w">Password<input name="p" type="password" autocomplete="current-password" required></label><div class="act"><button class="b">Log in</button></div>${err?`<p style="color:#c0392b;grid-column:1/-1;margin:0">${esc(err)}</p>`:""}</form></div>`}
-async function doLogin(f){const un=f.elements.u.value.trim().toLowerCase(),pw=f.elements.p.value;try{await auth.signInWithEmailAndPassword(un+EMAIL_DOMAIN,pw)}catch(e){showLogin("Wrong username or password.")}}
+async function doLogin(f){const un=f.elements.u.value.trim().toLowerCase(),pw=f.elements.p.value;try{await auth.signInWithEmailAndPassword(un+EMAIL_DOMAIN,pw)}catch(e){showLogin((e.code==="auth/invalid-credential"||e.code==="auth/wrong-password"||e.code==="auth/user-not-found"?"Wrong username or password.":"Login problem: "+(e.code||e.message)))}}
 async function createTeacher(o){const un=(o.username||"").toLowerCase().trim();if(!/^[a-z0-9._-]{3,30}$/.test(un)){msg("Username: 3-30 letters, numbers . _ -");return}if((o.password||"").length<6){msg("Password needs 6+ characters");return}
  try{msg("Creating...");const sec=firebase.apps.find(a=>a.name==="sec")||firebase.initializeApp(FIREBASE_CONFIG,"sec");const cr=await sec.auth().createUserWithEmailAndPassword(un+EMAIL_DOMAIN,o.password);await sec.auth().signOut();await db.collection("teachers").doc(cr.user.uid).set({name:o.name,username:un,email:un+EMAIL_DOMAIN,logins:0});editId=null;setForm();msg("Admin");alert("Teacher account created.\nUsername: "+un+"\nPassword: "+o.password+"\nShare these with the teacher.")}catch(e){msg(e.code==="auth/email-already-in-use"?"That username is already taken":"Couldn't create: "+(e.code||e.message))}}
 (async()=>{
