@@ -2,6 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Dream High Class Manager</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#073763">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dream High">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -400,4 +408,5 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;if(f.
  if(k==="booking"){saveBooking(o);return}if(k==="profile"){saveProfile(o);return}if(k==="classes"&&U.pa){savePaClass(o);return}if(k==="classes"&&o.partner==="BIZ"&&!(+o.rate)){msg("BIZ rate needs 1 to 9 students and a duration");return}if(k==="classes"&&o.partner==="Pinoytalk"&&!(+o.rate)){msg("Pinoytalk rate needs 40, 60, 75 or more than 75 minutes");return}if(k==="students"){o.slots=[...f.querySelectorAll(".slot")].map(w=>({day:w.querySelector("[name=sday]").value,start:w.querySelector("[name=sstart]").value,end:w.querySelector("[name=send]").value})).filter(x=>x.start);delete o.sday;delete o.sstart;delete o.send}if(k==="periods")o.partners=[...f.querySelectorAll("input[name=partners]:checked")].map(x=>x.value);if(k==="students"){const s=editId&&D.students.find(x=>x.id===editId);o.uid=s?(s.uid||""):(U.admin?"":U.uid);if(U.pa)o.partner=U.partner;if(!U.admin){o.teachers=s?s.teachers:tn(U.uid);if(s&&s.uid!==U.uid)o.partner=s.partner||""}o.tuids=U.admin?D.teachers.filter(t=>t.name&&(o.teachers||"").toLowerCase().includes(t.name.toLowerCase())).map(t=>t.id):(s?(s.tuids||[]):[U.uid])}if(k==="pinvites"){createTeacher(o);return}if(k==="sinvites"){createStudent(o);return}if(k==="invites"){o.partners=[...f.querySelectorAll("input[name=partners]:checked")].map(x=>x.value);createTeacher(o);return}if(k==="classes"){const c=editId&&D.classes.find(x=>x.id===editId);if(c&&c.madeup)o.madeup=c.madeup;o.dur=o.start&&o.end?mins(o.start,o.end):(+o.dur||0);o.nstu=o.partner==="BIZ"?(+o.nstu||0):0;o.hourly=+o.hourly||0;if(o.partner!=="Pinoytalk"&&o.dur&&o.hourly)o.rate=Math.round(o.hourly*o.dur/60*100)/100;o.rate=+o.rate||0;saveClass(c,o)}
  else put(k,editId,o);
  editId=null;setForm()});
-</script></body></html>
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
